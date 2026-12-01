@@ -2,3 +2,4 @@
 
 Petit site web personnel réalisé pour l'examen Git.
 Version : 1.0
+Dernière mise à jour : décembre 2026
