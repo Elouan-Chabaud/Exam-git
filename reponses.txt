@@ -1,0 +1,26 @@
+1. git switch -c nom-de-la-branche (ou git checkout -b nom-de-la-branche) crée la branche et bascule dessus en une seule commande.
+
+2. Working Directory -> Staging Area (index) -> Repository (.git). Le passage se fait avec git add puis git commit.
+
+3. Git insère trois marqueurs :
+<<<<<<< HEAD (début : version de la branche courante)
+======= (séparateur entre les deux versions)
+>>>>>>> nom-de-la-branche (fin : version de la branche fusionnée)
+
+4. git merge --abort annule la fusion en cours (par exemple en cas de conflit) et remet le dépôt et le répertoire de travail dans l'état d'avant le merge. Aucun commit de fusion n'est créé.
+
+5. git restore --staged nom-du-fichier retire le fichier de la zone d'attente sans modifier son contenu sur le disque.
+
+6. git mv ancien-nom nouveau-nom renomme ou déplace le fichier et Git conserve son historique.
+
+7. Le fichier .gitignore liste les fichiers et dossiers que Git ne doit pas suivre (secrets, fichiers temporaires, logs, dépendances). Exemple de contenu :
+.env
+*.log
+node_modules/
+
+8. git diff montre les différences entre le working directory et la zone d'attente.
+git diff --staged montre les différences entre la zone d'attente et le dernier commit.
+
+9. Des commits fréquents et petits donnent un historique lisible (un commit = une étape logique), permettent de revenir en arrière précisément, facilitent la recherche d'un bug et la relecture, limitent les conflits et servent de sauvegarde régulière. Un seul gros commit mélange tout et rend l'annulation et le suivi difficiles.
+
+10. git push -u origin nom-de-la-branche (par exemple git push -u origin main). L'option -u (--set-upstream) mémorise le lien de suivi avec la branche distante.
